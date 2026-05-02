@@ -1,0 +1,6 @@
+{"event":"brief_received","score":null}
+{"event":"draft_made","score":{"proof":5.6}}
+{"event":"agent_fix_tried","score":{"proof":5.8}}
+{"event":"human_help_requested","reason":"proof score stayed weak"}
+{"event":"human_fix_approved","score":{"proof":8.4}}
+{"event":"proof_pack_saved","status":"ready"}
