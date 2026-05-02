@@ -58,6 +58,12 @@ Dream Claw finds that the first draft looks nice but has weak proof. The agent t
 ## What is in this repo
 
 ```text
+program.md
+  CPU-safe agent loop, inspired by autoresearch but made for creative proof
+
+docs/
+  autoresearch_shape_without_gpu.md
+
 demo/
   brief.md
   workflow_record.md
@@ -67,6 +73,27 @@ demo/
   post_thread.md
   human_tasks/
     proof_fix.md
+```
+
+## Design shape
+
+Dream Claw borrows the loop from `karpathy/autoresearch`, not the GPU part.
+
+```text
+try creative change
+→ score the launch pack
+→ find the weakest part
+→ repair that part
+→ rescore
+→ keep or discard
+→ log proof
+```
+
+See:
+
+```text
+program.md
+docs/autoresearch_shape_without_gpu.md
 ```
 
 ## Scores
