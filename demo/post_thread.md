@@ -1,11 +1,22 @@
 # Post thread
 
-Dream Claw turns a rough creative idea into a launch pack.
+Dream Claw is a creative proof loop for solo operators.
 
-The key part: it does not trust the agent forever.
+It is not just a content generator.
+It turns a rough paid creative job into a launch pack, finds the weak part, routes the fix to an agent or a human, and saves proof the operator can use to ship and sell.
 
-It checks the draft, finds weak points, lets the agent fix easy parts, and asks a human when taste or trust matters.
+This demo is a file-based hackathon MVP, not a fake claim of a finished platform.
 
-In the demo, proof improved from 5.6 to 8.4 after a human fixed the key message.
+In the sample run:
+- first draft looked decent
+- weakest score was **proof**
+- agent tried a safe fix
+- score barely moved
+- Dream Claw asked a human to make the trust call
+- proof improved from **5.6** to **8.4**
 
-Agents do the busy work. Humans make the key calls. AskClaw saves the proof.
+That is the point.
+Not just output.
+Proof of improvement.
+
+Agents do the repeatable work. Humans make the trust calls. AskClaw saves the proof.

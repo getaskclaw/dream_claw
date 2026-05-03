@@ -1,71 +1,150 @@
 # Dream Claw
 
-Dream Claw turns a rough creative idea into a launch pack.
+Dream Claw is a creative proof loop for solo operators.
 
-It checks the weak parts, asks a human when taste matters, and saves proof of the work.
+It turns a rough paid creative job into a launch pack, finds the weak part, routes the fix to an agent or a human, and saves proof the operator can use to ship the work and win the next client.
 
-> Agents do the busy work. Humans make the key calls. AskClaw saves the proof.
+> Agents do the repeatable work. Humans make the trust calls. AskClaw saves the proof.
 
-## Why it matters
+## Why this matters
 
-AI can make fast drafts, but it can miss taste, meaning, and trust.
+AI can make fast drafts. That is not the hard part anymore.
 
-Dream Claw does not just make content. It shows:
+The hard part is:
+- knowing what is weak
+- knowing what an agent can safely fix
+- knowing when a human must step in
+- saving proof that the work is solid enough to deliver
 
-- what the agent made
-- what the agent fixed
-- where a human had to choose
-- what proof was saved
+Dream Claw is built for that gap.
+
+## What this demo proves
+
+This repo shows a small file-based workflow for one paid-work style run:
+
+1. a rough brief comes in
+2. an agent makes a first draft
+3. a critic scores the draft
+4. the weakest area is found
+5. the system routes the fix to an agent or a human
+6. the result is rescored
+7. proof files are saved
+
+The point is not just output.
+The point is proof of improvement.
 
 ## Demo in one minute
 
 ```text
-Creator brief
+paid creative brief
   ↓
-Agent makes a first draft
+first draft
   ↓
-Critic checks the draft
+scorecard
   ↓
-Weak parts are found
+weak point: proof
   ↓
-Agent fixes easy parts
+agent repair
   ↓
-Human reviews hard parts
+still weak
   ↓
-Final pack is made
+human trust/taste fix
   ↓
-Proof is saved
+rescore
+  ↓
+proof pack + proof ledger + submission copy
 ```
 
-Run the local demo:
+## Run the file demo
 
 ```bash
 python3 dream_claw_demo.py
 ```
 
-Then open:
+This refreshes the sample proof ledger and verifies the sample artifact set.
+
+Then open these files:
 
 ```text
+demo/first_draft.md
+demo/scorecard_before_after.json
 demo/proof_pack.md
+demo/proof_ledger.jsonl
+demo/submission.md
+demo/post_thread.md
 ```
 
-## What the demo shows
+## What changed in the sample run
 
-The demo is about a creator who wants a launch pack for a small AI art project.
+In the sample run, the first draft looked useful but the proof was weak.
 
-Dream Claw finds that the first draft looks nice but has weak proof. The agent tries to fix it. The proof is still weak. Dream Claw asks a human to fix the message. The score improves. The proof pack and proof ledger are saved.
+```text
+proof: 5.6 / 10
+```
 
-## What is in this repo
+The agent tried a safe repair, but the score barely moved.
+Dream Claw then routed the problem to a human because the final promise needed trust and taste judgment.
+
+After the human fix:
+
+```text
+proof: 8.4 / 10
+```
+
+That is the core claim of Dream Claw:
+
+> It knows when to ask a human, and it saves the proof.
+
+## Why this is Hermes-native
+
+This is not one model doing one trick.
+It is a workflow of:
+- roles
+- checks
+- routing
+- artifacts
+- proof
+
+That fits Hermes well.
+
+## What is real vs simulated
+
+### Real in this repo now
+
+- local file-based demo run
+- saved first-draft artifact
+- saved before/after scorecard
+- proof ledger artifact
+- proof pack artifact
+- human task artifact
+- submission copy
+- post thread copy
+- explicit scoring rules
+
+### Not claimed as real yet
+
+- live browser control room
+- real multi-user product flow
+- automatic client delivery
+- production-grade review network
+- audit-grade proof system
+
+This repo is a hackathon MVP, not a finished platform. No bullshit.
+
+## Repo map
 
 ```text
 program.md
-  CPU-safe agent loop, inspired by autoresearch but made for creative proof
+  the loop, rules, scorecard, and output shape
 
 docs/
   autoresearch_shape_without_gpu.md
+  askclaw_hackathon_positioning.md
 
 demo/
   brief.md
+  first_draft.md
+  scorecard_before_after.json
   workflow_record.md
   proof_pack.md
   proof_ledger.jsonl
@@ -77,13 +156,14 @@ demo/
 
 ## Design shape
 
-Dream Claw borrows the loop from `karpathy/autoresearch`, not the GPU part.
+Dream Claw is inspired by the loop design of `karpathy/autoresearch`, adapted for CPU-safe creative workflow proof rather than ML training.
 
 ```text
-try creative change
-→ score the launch pack
-→ find the weakest part
-→ repair that part
+brief
+→ draft
+→ score
+→ critique weak point
+→ repair
 → rescore
 → keep or discard
 → log proof
@@ -96,7 +176,7 @@ program.md
 docs/autoresearch_shape_without_gpu.md
 ```
 
-## Scores
+## Scorecard
 
 Dream Claw uses simple 0 to 10 scores:
 
@@ -112,7 +192,6 @@ Dream Claw uses simple 0 to 10 scores:
 ```
 
 Meaning:
-
 - `hook`: does it catch attention fast?
 - `clarity`: is the idea easy to understand?
 - `proof`: does it show real work and real value?
@@ -120,64 +199,40 @@ Meaning:
 - `pace`: does it move well?
 - `readme`: can a judge understand it in under 1 minute?
 
-## When the agent can fix it
+## AskClaw framing
 
-Let the agent fix things like:
+AskClaw is the workflow and proof layer.
+Dream Claw is one concrete workflow running on it.
 
-- clearer text
-- better order
-- shorter script
-- cleaner README
-- better proof pack
-- better process map
-- file or format errors
+The winning frame is:
 
-## When a human should choose
-
-Ask a human when the problem needs taste or trust:
-
-- name choice
-- final message
-- brand voice
-- sales claim
-- legal or safety claim
-- whether the demo feels good or bad
-- whether the final promise is safe to make
+```text
+paid problem
+→ workflow
+→ agent help
+→ human trust check
+→ proof pack
+→ next sale
+```
 
 ## Build focus
 
-Do not build a full desktop pet for this hackathon.
+Do not turn this into a giant platform during the hackathon.
 
-It is fun, but it can eat too much time.
+Cut first:
+- auth/accounts
+- payments
+- marketplace ideas
+- complex video generation
+- GPU-dependent features
+- fancy mascot work that does not help the story
 
-Keep Dream Claw as the main project. Add only a tiny mascot if there is time.
-
-The mascot is just a small visual in the demo page. It changes mood by state:
-
-- drafting: curious
-- weak point found: worried
-- needs human: raises claw
-- proof improved: happy
-- shipped: crowned
-
-If the mascot is not ready, ship without it.
+A clear proof workflow beats a broken ambitious demo.
 
 ## Public message
 
-> Dream Claw turns a rough creative idea into a launch pack, checks the weak parts, asks a human when taste matters, and saves proof of the work.
+> Dream Claw turns a rough paid creative job into a launch pack, finds the weak part, routes the fix to an agent or a human, and saves proof the operator can use to ship and sell.
 
 Short version:
 
-> Dream Claw knows when to ask a human.
-
-## What not to build yet
-
-Skip these for the hackathon MVP:
-
-- full web app
-- payment system
-- real expert market
-- complex video editor
-- perfect image or video output
-
-A clear proof pack beats a broken fancy demo.
+> Creative agents need proof, not just output.

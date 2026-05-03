@@ -1,0 +1,20 @@
+{
+  "before": {
+    "hook": 7.2,
+    "clarity": 7.5,
+    "proof": 5.6,
+    "look": 7.4,
+    "pace": 7.1,
+    "readme": 7.8
+  },
+  "after": {
+    "hook": 8.0,
+    "clarity": 8.4,
+    "proof": 8.4,
+    "look": 7.8,
+    "pace": 7.6,
+    "readme": 8.5
+  },
+  "biggest_improvement": "proof",
+  "reason": "The human trust check changed the final claim from generic speed talk to a clearer proof-and-accountability promise."
+}

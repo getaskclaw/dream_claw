@@ -2,7 +2,7 @@
 
 ## Brief
 
-A creator needs a launch pack for a small AI art project.
+A solo operator needs a launch pack for a paid creative job.
 
 ## Steps run
 
@@ -10,10 +10,10 @@ A creator needs a launch pack for a small AI art project.
 2. Make a first draft.
 3. Score the draft.
 4. Find the weak proof section.
-5. Let the agent try a fix.
-6. Ask a human for the hard message choice.
+5. Let the agent try a safe repair.
+6. Route the trust-heavy message choice to a human.
 7. Merge the human answer.
-8. Save the proof pack and proof ledger.
+8. Save the proof pack, proof ledger, scorecard, post thread, and submission copy.
 
 ## Agent work
 
@@ -29,6 +29,8 @@ A creator needs a launch pack for a small AI art project.
 
 ## Files made
 
+- `first_draft.md`
+- `scorecard_before_after.json`
 - `proof_pack.md`
 - `proof_ledger.jsonl`
 - `submission.md`

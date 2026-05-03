@@ -2,15 +2,15 @@
 
 ## Goal
 
-Make the proof section easy to understand.
+Make the proof section easy to trust.
 
 ## Problem
 
-The demo looks creative, but it does not show why AskClaw matters.
+The draft says the agent helps, but it does not clearly show what changed, where a human had to decide, or why a client should trust the final pack.
 
 ## Please decide
 
-What should the final proof say?
+What should the final proof say so the result feels honest and useful for delivery and the next sale?
 
 ## Human answer
 
@@ -22,4 +22,4 @@ approve
 
 ## Risk
 
-The message is less flashy, but it is clearer.
+The message is less flashy, but it is clearer and easier to defend.

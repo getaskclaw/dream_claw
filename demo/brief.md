@@ -2,15 +2,15 @@
 
 ## Goal
 
-Make a launch pack for a small AI art project.
+Make a launch pack for a paid creative AI project.
 
 ## Audience
 
-Creators, builders, and hackathon judges.
+Creators, builders, clients, and hackathon judges.
 
 ## Need
 
-Show that the project is not only pretty. Show that the workflow is clear, safe, and useful.
+Show that the project is not only pretty. Show that the workflow is clear, honest, useful, and easier to trust.
 
 ## Output
 

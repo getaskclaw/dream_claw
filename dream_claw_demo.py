@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write the Dream Claw demo proof files."""
+"""Refresh the sample Dream Claw ledger and verify the demo artifact set."""
 
 from pathlib import Path
 
@@ -8,20 +8,27 @@ DEMO = ROOT / "demo"
 
 REQUIRED = [
     "brief.md",
+    "first_draft.md",
     "workflow_record.md",
     "proof_pack.md",
     "proof_ledger.jsonl",
+    "scorecard_before_after.json",
     "human_tasks/proof_fix.md",
     "submission.md",
     "post_thread.md",
 ]
 
-LEDGER = """{"event":"brief_received","score":null}
-{"event":"draft_made","score":{"proof":5.6}}
-{"event":"agent_fix_tried","score":{"proof":5.8}}
-{"event":"human_help_requested","reason":"proof score stayed weak"}
-{"event":"human_fix_approved","score":{"proof":8.4}}
-{"event":"proof_pack_saved","status":"ready"}
+LEDGER = """{"event":"brief_received","artifact":"demo/brief.md","status":"ok"}
+{"event":"draft_generated","artifact":"demo/first_draft.md","scores":{"hook":7.2,"clarity":7.5,"proof":5.6,"look":7.4,"pace":7.1,"readme":7.8}}
+{"event":"critique_completed","weakest_area":"proof","finding":"The draft says the agent helps, but does not prove what changed or why a client should trust it."}
+{"event":"repair_routed","area":"proof","route":"agent_repair","reason":"A first proof-pack rewrite is safe for the agent to try."}
+{"event":"agent_repair_completed","scores":{"proof":5.8},"result":"not_enough"}
+{"event":"repair_routed","area":"proof","route":"human_trust_check","reason":"The final promise needs human taste and trust judgment."}
+{"event":"human_task_created","artifact":"demo/human_tasks/proof_fix.md","status":"ready"}
+{"event":"human_fix_applied","artifact":"demo/scorecard_before_after.json","scores":{"hook":8.0,"clarity":8.4,"proof":8.4,"look":7.8,"pace":7.6,"readme":8.5}}
+{"event":"proof_pack_saved","artifact":"demo/proof_pack.md","status":"ready"}
+{"event":"post_thread_saved","artifact":"demo/post_thread.md","status":"ready"}
+{"event":"ready_to_submit","artifact":"demo/submission.md","status":"ready"}
 """
 
 
@@ -35,8 +42,8 @@ def main() -> None:
     if missing:
         raise SystemExit(f"Missing demo files: {', '.join(missing)}")
 
-    print("Dream Claw demo is ready.")
-    print("Open demo/proof_pack.md")
+    print("Dream Claw sample demo is ready.")
+    print("Open demo/proof_pack.md and demo/scorecard_before_after.json")
 
 
 if __name__ == "__main__":
